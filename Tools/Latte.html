@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/logo.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0f1c" />
 
@@ -17,17 +18,18 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jordan Low Jun Yi" />
     <meta property="og:title" content="Latte · Jordan's Arcade" />
     <meta
       property="og:description"
       content="Look after Latte, Jordan's guinea pig, in pixels: feed, pet, play, clean and let her nap."
     />
     <meta property="og:url" content="https://jordanlowjunyi.com/Tools/Latte" />
-    <meta property="og:image" content="https://jordanlowjunyi.com/images/og-card.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://jordanlowjunyi.com/images/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jordan Low Jun Yi, Biomedical Engineering + Computing at NUS, with photos of his projects" />
+    <meta property="og:image:alt" content="Jordan Low Jun Yi, Biomedical Engineering + Computing at NUS, with a portrait photo" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,33 +38,15 @@
       name="twitter:description"
       content="Look after Latte, Jordan's guinea pig, in pixels: feed, pet, play, clean and let her nap."
     />
-    <meta name="twitter:image" content="https://jordanlowjunyi.com/images/og-card.png" />
+    <meta name="twitter:image" content="https://jordanlowjunyi.com/images/og-card.jpg" />
 
     <!-- Structured data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jordan Low Jun Yi",
-        "url": "https://jordanlowjunyi.com/",
-        "jobTitle": "Biomedical Engineering Student",
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "National University of Singapore"
-        },
-        "sameAs": [
-          "https://github.com/doux124",
-          "https://www.linkedin.com/in/jordan-low-jun-yi/",
-          "https://www.kaggle.com/jordanlowjunyi",
-          "https://scholar.google.com/citations?hl=en&user=O6M8clAAAAAJ"
-        ]
-      }
-    </script>
+    
 
     <!-- Preconnect for Font Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=DotGothic16&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200..1000&display=swap" rel="stylesheet">
 
     <!-- Pre-mount loader: shown before React hydrates, replaced on mount -->
     <style>
@@ -88,12 +72,15 @@
       @media (prefers-reduced-motion: reduce) {
         .app-spinner { animation: none; }
       }
+      /* An unknown address: keep the home page's text hidden while it streams in. */
+      .not-home #root > :not(.app-loading) { display: none; }
     </style>
 
     <!-- 404 handling -->
     <script type="text/javascript">
       (function(l) {
         if (l.search[1] === '/') {
+          document.documentElement.classList.add('not-home');
           var decoded = l.search.slice(1).split('&').map(function(s) {
             return s.replace(/~and~/g, '&')
           }).join('?');
@@ -101,15 +88,51 @@
               l.pathname.slice(0, -1) + decoded + l.hash
           );
         }
+        // The files are also served as /publications.html, /index.html and so on.
+        // The app only knows the addresses without the ending.
+        var clean = l.pathname.replace(/(\/)index\.html$|\.html$/, '$1');
+        if (clean !== l.pathname) window.history.replaceState(null, null, clean + l.search + l.hash);
       }(window.location))
     </script>
-    <script type="module" crossorigin src="/assets/index-YS-7AK1l.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CpLMkWiH.css">
+    <script type="module" crossorigin src="/assets/index-B076aULi.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-PD3qDTXF.css">
   </head>
   <body>
     <div id="root">
       <div class="app-loading" aria-hidden="true"><div class="app-spinner"></div></div>
     </div>
+    <script>
+      (function(l, html) {
+        // 404.html sends unknown addresses here as /?/address. The home page's own
+        // text is already in #root (see vite.pages.ts); do not flash it at them.
+        if (html.classList.contains('not-home')) {
+          document.getElementById('root').innerHTML =
+            '<div class="app-loading" aria-hidden="true"><div class="app-spinner"></div></div>';
+          html.classList.remove('not-home');
+          return;
+        }
+        // The text is on screen now, so scroll now rather than when the app has
+        // loaded: back to the same spot after a reload or Back (App.tsx stores it),
+        // or to the #section the link names.
+        var nav = performance.getEntriesByType('navigation')[0];
+        var saved = null;
+        try {
+          if (nav && nav.type !== 'navigate') saved = sessionStorage.getItem('scroll:' + l.pathname);
+        } catch (e) { /* storage blocked */ }
+        var id = l.hash.slice(1);
+        var section = id && document.getElementById(id);
+        if (saved !== null) window.scrollTo(0, Number(saved) || 0);
+        else if (section) section.scrollIntoView();
+        // The browser jumps to the #section itself once the app's script has run,
+        // even if the visitor has scrolled on. Hide the name from it at that moment.
+        if (section) document.addEventListener('DOMContentLoaded', function() {
+          var target = document.getElementById(id);
+          if (!target) return;
+          target.removeAttribute('id');
+          setTimeout(function() { target.id = id; });
+        });
+      }(window.location, document.documentElement))
+    </script>
     <noscript>
       <div style="max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; color: #e5e7eb; text-align: center;">
         This site needs JavaScript enabled to display Jordan Low Jun Yi's portfolio.

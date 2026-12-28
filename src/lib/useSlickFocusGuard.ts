@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { RefObject } from 'react';
+import type Slider from 'react-slick';
 
 /**
  * Keeps keyboard focus on the slides a react-slick carousel is showing.
@@ -45,4 +46,37 @@ export function useSlickFocusGuard(rootRef: RefObject<HTMLElement | null>) {
       root.removeEventListener('scroll', unscroll, true);
     };
   }, [rootRef]);
+}
+
+/**
+ * Stops the rotation while a keyboard user is inside the carousel, so the card
+ * they are on does not slide away. react-slick's own pauseOnFocus does not see
+ * the arrows, and forgets the pause when focus moves between cards. `playing` is
+ * whether the visitor wants rotation at all (the pause button).
+ */
+export function useSlickKeyboardPause(
+  rootRef: RefObject<HTMLElement | null>,
+  sliderRef: RefObject<Slider | null>,
+  playing: boolean,
+) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !playing) return;
+
+    const onFocusIn = (e: FocusEvent) => {
+      if ((e.target as Element).matches(':focus-visible')) sliderRef.current?.slickPause();
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      const to = e.relatedTarget as Element | null;
+      // Still inside, or in the dialog a card opened, or only the window lost focus.
+      if (root.contains(to) || to?.closest('[role="dialog"]') || root.contains(document.activeElement)) return;
+      sliderRef.current?.slickPlay();
+    };
+    root.addEventListener('focusin', onFocusIn);
+    root.addEventListener('focusout', onFocusOut);
+    return () => {
+      root.removeEventListener('focusin', onFocusIn);
+      root.removeEventListener('focusout', onFocusOut);
+    };
+  }, [rootRef, sliderRef, playing]);
 }

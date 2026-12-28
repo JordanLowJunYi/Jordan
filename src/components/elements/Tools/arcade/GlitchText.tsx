@@ -48,7 +48,8 @@ export function GlitchText({
 
   const done = shown >= text.length;
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.split('').map((c, idx) => {
           if (idx < shown - 1 || (done && idx < text.length)) return <span key={idx}>{c}</span>;

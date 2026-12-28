@@ -3,22 +3,18 @@ import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { X, ExternalLink } from 'lucide-react';
 import { prefersReducedMotion } from '../../../../lib/motion';
-
-export interface Testimonial {
-  label: string;
-  href: string;
-}
+import type { Letter } from '../../../../content/siteContent';
 
 /**
- * Slides a testimonial PDF in from the right instead of navigating away.
+ * Slides a testimonial letter in from the right instead of navigating away.
  * `item` drives it: set it to open, null it to close. The panel stays mounted
  * through the exit tween so the slide-out is actually seen.
  */
-const TestimonialPanel: React.FC<{ item: Testimonial | null; onClose: () => void }> = ({
+const TestimonialPanel: React.FC<{ item: Letter | null; onClose: () => void }> = ({
   item,
   onClose,
 }) => {
-  const [shown, setShown] = useState<Testimonial | null>(null);
+  const [shown, setShown] = useState<Letter | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -138,11 +134,24 @@ const TestimonialPanel: React.FC<{ item: Testimonial | null; onClose: () => void
           </button>
         </div>
 
-        <iframe
-          src={`${shown.href}#view=FitH`}
-          title={shown.label}
-          className="flex-1 w-full bg-gray-900"
-        />
+        {/* tabIndex: lets the arrow keys and Page Down scroll the letter */}
+        <div
+          tabIndex={0}
+          role="group"
+          aria-label="Letter"
+          className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-gray-900 p-3 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400/70"
+        >
+          {shown.pages.map((page, i) => (
+            <img
+              key={page.src}
+              src={page.src}
+              width={page.width}
+              height={page.height}
+              alt={`Page ${i + 1} of ${shown.pages.length} of the letter. Open the PDF for its text.`}
+              className="h-auto w-full rounded bg-white"
+            />
+          ))}
+        </div>
       </div>
     </div>,
     document.body,

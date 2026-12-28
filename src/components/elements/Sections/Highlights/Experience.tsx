@@ -2,19 +2,22 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { FileText } from 'lucide-react';
 import { prefersReducedMotion } from '../../../../lib/motion';
+import { alreadyShown } from '../../../../lib/prerendered';
 import { holdScrollTrigger } from '../../../../lib/scrollTrigger';
-import { formatSpan, formatTotal } from '../../../../lib/dates';
+import { formatSpan, formatTotal, isUpcoming } from '../../../../lib/dates';
+import { LetterLink } from '../LetterLink';
 import TestimonialPanel from './TestimonialPanel';
-import type { Testimonial } from './TestimonialPanel';
-import type { ExperienceOrg, ExperienceRole } from '../../../../content/siteContent';
+import type { ExperienceOrg, ExperienceRole, Letter } from '../../../../content/siteContent';
 
 function Role({
   role,
   onOpenTestimonial,
 }: {
   role: ExperienceRole;
-  onOpenTestimonial: (t: Testimonial) => void;
+  onOpenTestimonial: (t: Letter) => void;
 }) {
+  const title = isUpcoming(role) ? `Incoming: ${role.title}` : role.title;
+
   return (
     <li data-exp-role className="relative pl-7 pb-5 last:pb-0">
       {/* Marker sits on the connector line running through the roles */}
@@ -31,10 +34,10 @@ function Role({
             rel="noopener noreferrer"
             className="hover:text-amber-200 transition-colors underline underline-offset-4 decoration-white/25"
           >
-            {role.title}
+            {title}
           </a>
         ) : (
-          role.title
+          title
         )}
       </p>
 
@@ -50,14 +53,14 @@ function Role({
       </p>
 
       {role.testimonial && (
-        <button
-          type="button"
-          onClick={() => onOpenTestimonial(role.testimonial!)}
-          className="inline-flex items-center gap-2 mt-3 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-sm text-amber-200 hover:bg-amber-400/20 hover:border-amber-400/60 transition-colors"
+        <LetterLink
+          letter={role.testimonial}
+          onOpen={onOpenTestimonial}
+          className="inline-flex wrap-anywhere items-center gap-2 mt-3 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-sm text-amber-200 hover:bg-amber-400/20 hover:border-amber-400/60 transition-colors"
         >
           <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
           {role.testimonial.label}
-        </button>
+        </LetterLink>
       )}
     </li>
   );
@@ -65,7 +68,7 @@ function Role({
 
 const Experience: React.FC<{ orgs: ExperienceOrg[] }> = ({ orgs }) => {
   const rootRef = useRef<HTMLOListElement>(null);
-  const [openTestimonial, setOpenTestimonial] = useState<Testimonial | null>(null);
+  const [openTestimonial, setOpenTestimonial] = useState<Letter | null>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -74,7 +77,9 @@ const Experience: React.FC<{ orgs: ExperienceOrg[] }> = ({ orgs }) => {
 
     const release = holdScrollTrigger();
     const ctx = gsap.context(() => {
+      const entrances = new Map<HTMLElement, gsap.core.Timeline>();
       root.querySelectorAll<HTMLElement>('[data-exp-org]').forEach((org) => {
+        if (alreadyShown(org)) return;
         const line = org.querySelector<HTMLElement>('[data-exp-line]');
         const roles = org.querySelectorAll<HTMLElement>('[data-exp-role]');
 
@@ -95,7 +100,15 @@ const Experience: React.FC<{ orgs: ExperienceOrg[] }> = ({ orgs }) => {
         tl.to(org, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' });
         if (line) tl.to(line, { scaleY: 1, duration: 0.5, ease: 'power2.out' }, '-=0.3');
         tl.to(roles, { opacity: 1, x: 0, duration: 0.4, stagger: 0.07, ease: 'power2.out' }, '-=0.35');
+        entrances.set(org, tl);
       });
+
+      // Tabbing onto a link that has not entered yet shows it.
+      const onFocusIn = (e: FocusEvent) => {
+        entrances.get((e.target as Element).closest<HTMLElement>('[data-exp-org]')!)?.play();
+      };
+      root.addEventListener('focusin', onFocusIn);
+      return () => root.removeEventListener('focusin', onFocusIn);
     }, root);
 
     return () => {
@@ -124,7 +137,7 @@ const Experience: React.FC<{ orgs: ExperienceOrg[] }> = ({ orgs }) => {
               {/* Sidebar label. Same type size as the roles and as the neighbouring
                   Leadership card, so the whole row reads as one system. */}
               <div className="mb-2 lg:mb-0">
-                <h3 className="font-bold leading-snug text-white">{item.org}</h3>
+                <h4 className="font-bold leading-snug text-white">{item.org}</h4>
                 {meta && <p className="text-sm text-gray-400 mt-0.5">{meta}</p>}
               </div>
 

@@ -400,6 +400,7 @@ export default function Game2048() {
           <div
             className={`g48-board px-box ${shaking ? 'px-shake' : ''}`}
             tabIndex={0}
+            role="application"
             aria-label="2048 board. Use the arrow keys, WASD or swipe to slide the blocks."
             aria-describedby="g48-readout"
             onAnimationEnd={(e) => {

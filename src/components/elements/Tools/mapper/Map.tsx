@@ -58,7 +58,7 @@ function Map() {
           </button>
         </div>
 
-        <p className="px-title hidden px-4 pb-3 pt-1 text-3xl lg:block">Mapper</p>
+        <h1 className="px-title px-4 pb-3 pt-1 text-3xl max-lg:sr-only">Mapper</h1>
 
         <nav className="flex-1 px-2 py-2 lg:px-3" aria-label="Mapper sections">
           <ul className="space-y-2">

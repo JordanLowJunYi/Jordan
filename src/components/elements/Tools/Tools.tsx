@@ -280,7 +280,7 @@ const Tools: React.FC = () => {
           </ul>
         </section>
 
-        <p className="mt-12 text-center text-sm text-[var(--px-faint)]">
+        <p className="mt-12 text-center text-sm text-[var(--px-dim)]">
           Music and sound effects are made live in your browser. Mute any time with the speaker button.
         </p>
       </main>

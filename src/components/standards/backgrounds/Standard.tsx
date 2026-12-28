@@ -257,10 +257,10 @@ const Standard: React.FC = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 bg-gray-900">
+    <div ref={containerRef} className="absolute inset-0 bg-[#0a0f1c]">
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 cursor-crosshair"
+        className="absolute inset-0 w-full h-full cursor-crosshair"
         style={{ background: 'linear-gradient(135deg, #0a0f1c 0%, #1a1f3a 50%, #0a0f1c 100%)' }}
       />
     </div>

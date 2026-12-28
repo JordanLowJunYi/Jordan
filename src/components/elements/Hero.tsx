@@ -23,7 +23,22 @@ const Hero: React.FC = () => {
       <Standard />
 
       <div className="relative z-10 max-w-5xl w-full mx-auto px-6 pointer-events-none">
-        <div className="text-center text-white backdrop-blur-sm bg-black/20 rounded-2xl p-6 md:p-12 border border-white/10 pointer-events-none">
+        <div className="text-center text-white backdrop-blur-sm bg-black/20 rounded-2xl p-6 md:p-12 border border-white/10 pointer-events-none wrap-anywhere">
+          {/* decoding="sync": React redraws the pre-rendered hero on load, and an
+              async decode would blink the photo out for a frame */}
+          <img
+            data-reveal
+            src={hero.photo.src}
+            srcSet={`${hero.photo.small} 400w, ${hero.photo.src} 1200w`}
+            sizes="(min-width: 768px) 144px, 112px"
+            width={144}
+            height={144}
+            alt={hero.photo.alt}
+            decoding="sync"
+            fetchPriority="high"
+            className="mx-auto mb-5 h-28 w-28 rounded-full object-cover ring-2 ring-white/20 md:h-36 md:w-36"
+          />
+
           {/* Name Section */}
           <h1
             data-reveal
@@ -34,7 +49,8 @@ const Hero: React.FC = () => {
 
           {/* Bio Section */}
           <div data-reveal className="mb-4 md:mb-8">
-            <p className="text-lg md:text-xl text-gray-200 leading-relaxed">{hero.tagline}</p>
+            <p className="text-lg md:text-xl text-gray-200 leading-relaxed text-balance">{hero.tagline}</p>
+            <p className="text-lg md:text-xl text-orange-200 leading-relaxed text-balance">{hero.focus}</p>
             {/* text-balance: the line now wraps, so even out the two lines
                 instead of leaving "Minor in Design" orphaned on its own */}
             <p className="text-base md:text-lg text-gray-300 mt-2 text-balance">{hero.majors}</p>

@@ -18,7 +18,14 @@ let offTimer = 0;
  */
 export function holdScrollTrigger(): () => void {
   window.clearTimeout(offTimer);
-  if (state === 'unregistered') gsap.registerPlugin(ScrollTrigger);
+  if (state === 'unregistered') {
+    gsap.registerPlugin(ScrollTrigger);
+    // The web font changes how text wraps, so measure again once it is in. (true:
+    // wait for any scrolling to finish.)
+    document.fonts?.addEventListener('loadingdone', () => {
+      if (state === 'on') ScrollTrigger.refresh(true);
+    });
+  }
   else if (state === 'off') ScrollTrigger.enable();
   state = 'on';
   holders += 1;

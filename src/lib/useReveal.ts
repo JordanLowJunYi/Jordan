@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react';
 import type { RefObject } from 'react';
 import gsap from 'gsap';
 import { prefersReducedMotion } from './motion';
+import { alreadyShown } from './prerendered';
 import { holdScrollTrigger, ScrollTrigger } from './scrollTrigger';
 
 interface RevealOptions {
@@ -32,7 +33,8 @@ export function useReveal(
     const ctx = gsap.context(() => {
       const els = gsap.utils.toArray<HTMLElement>(selector);
       if (!els.length) return;
-      gsap.set(els, { opacity: 0, y });
+      const hidden = els.filter((el) => !alreadyShown(el));
+      if (hidden.length) gsap.set(hidden, { opacity: 0, y });
       ScrollTrigger.batch(els, {
         start,
         // Not `once`: scrolling back up above an element animates it out, so coming
@@ -41,9 +43,19 @@ export function useReveal(
           gsap.to(batch, { opacity: 1, y: 0, duration, stagger, ease: 'power3.out', overwrite: true }),
         // Mirror of the entrance rather than a snap: same distance, duration and
         // stagger, with the easing inverted so it accelerates away as it fades.
-        onLeaveBack: (batch) =>
-          gsap.to(batch, { opacity: 0, y, duration, stagger, ease: 'power3.in', overwrite: true }),
+        onLeaveBack: (batch) => {
+          const leaving = batch.filter((el) => !el.contains(document.activeElement));
+          if (leaving.length) gsap.to(leaving, { opacity: 0, y, duration, stagger, ease: 'power3.in', overwrite: true });
+        },
       });
+
+      // Tabbing onto something that has not entered yet shows it at once.
+      const onFocusIn = (e: FocusEvent) => {
+        const el = els.find((x) => x.contains(e.target as Node));
+        if (el) gsap.to(el, { opacity: 1, y: 0, duration: 0.2, overwrite: true });
+      };
+      scope.addEventListener('focusin', onFocusIn);
+      return () => scope.removeEventListener('focusin', onFocusIn);
     }, scope);
 
     return () => {

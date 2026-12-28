@@ -154,7 +154,7 @@
     outline: none;
   }
   .px-input:focus { border-color: var(--px-accent, var(--px-cyan)); }
-  .px-input::placeholder { color: var(--px-faint); }
+  .px-input::placeholder { color: var(--px-dim); }
 
   /* ---------- Meters (HP-bar style) ---------- */
   .px-meter {

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Standard from '../../../standards/backgrounds/Standard';
 import Aurora from '../../../standards/backgrounds/Aurora';
 import Experience from './Experience';
@@ -11,13 +12,14 @@ type HighlightsSection = Extract<Section, { kind: 'highlights' }>;
 // Written out in full so Tailwind's scanner sees each class literally — a
 // template-built `md:col-span-${n}` would never be generated.
 const SPAN_CLASS: Record<number, string> = {
-  3: 'md:col-span-3',
+  // A quarter of a tablet is too narrow for words like "Specialisations".
+  3: 'md:col-span-12 lg:col-span-3',
   4: 'md:col-span-4',
   5: 'md:col-span-5',
   6: 'md:col-span-6',
   7: 'md:col-span-7',
   8: 'md:col-span-8',
-  9: 'md:col-span-9',
+  9: 'md:col-span-12 lg:col-span-9',
   12: 'md:col-span-12',
 };
 
@@ -51,12 +53,12 @@ const Highlights: React.FC<{ section: HighlightsSection }> = ({ section }) => {
       {/* Content */}
       <div className="relative z-10 py-20 px-6">
         <div className="text-center mb-12">
-          <h1
+          <h2
             data-reveal
-            className="pb-3 text-5xl font-bold break-words bg-gradient-to-r from-orange-300 via-pink-300 to-purple-300 bg-clip-text text-transparent"
+            className="pb-3 text-4xl sm:text-5xl font-bold break-words bg-gradient-to-r from-orange-300 via-pink-300 to-purple-300 bg-clip-text text-transparent"
           >
             {section.title}
-          </h1>
+          </h2>
         </div>
 
         {/* min-w-0 + break-words on each card: with large text settings a long
@@ -71,7 +73,8 @@ const Highlights: React.FC<{ section: HighlightsSection }> = ({ section }) => {
                 SPAN_CLASS[group.span ?? (group.wide ? 12 : 6)]
               }`}
             >
-              <h2 className="text-2xl font-bold text-white mb-5">{group.heading}</h2>
+              <h3 className={`text-2xl font-bold text-white ${group.intro ? 'mb-1' : 'mb-5'}`}>{group.heading}</h3>
+              {group.intro && <p className="mb-5 text-gray-400">{group.intro}</p>}
 
               {group.experience && <Experience orgs={group.experience} />}
 
@@ -131,6 +134,15 @@ const Highlights: React.FC<{ section: HighlightsSection }> = ({ section }) => {
                   </li>
                 ))}
               </ul>
+
+              {group.more && (
+                <Link
+                  to={group.more.to}
+                  className="mt-3 inline-block font-semibold text-cyan-300/90 hover:text-cyan-200 transition-colors underline underline-offset-4 decoration-cyan-400/40"
+                >
+                  {group.more.label} <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </div>
           ))}
         </div>

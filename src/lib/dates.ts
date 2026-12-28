@@ -10,6 +10,7 @@ export type YearMonth = `${number}-${number}`;
 export interface DateSpan {
   start: YearMonth;
   end?: YearMonth; // omit while the role is ongoing
+  duration?: string; // the real length when whole months would overstate it, e.g. "3 days"
 }
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -46,17 +47,31 @@ function inclusiveMonths(startIndex: number, endIndex: number): number {
 }
 
 /** "Jun 2024 – Present · 2 yrs 6 mos", or "May 2022 · 1 mo" for a single month. */
-export function formatSpan({ start, end }: DateSpan): string {
+export function formatSpan({ start, end, duration }: DateSpan): string {
   const s = toIndex(start);
   const e = end ? toIndex(end) : currentIndex();
   const range =
     end === start ? monthLabel(s) : `${monthLabel(s)} – ${end ? monthLabel(e) : 'Present'}`;
-  return `${range} · ${formatDuration(inclusiveMonths(s, e))}`;
+  return `${range} · ${duration ?? formatDuration(inclusiveMonths(s, e))}`;
 }
 
-/** Earliest start to latest end across several roles, e.g. "5 yrs 5 mos". */
+/** True until the role's first month arrives. */
+export function isUpcoming({ start }: DateSpan): boolean {
+  return toIndex(start) > currentIndex();
+}
+
+/**
+ * Time spent across several roles, e.g. "3 yrs 7 mos". Counts each month with a
+ * role once: overlapping roles do not add up, and gaps between them do not count.
+ * Roles with their own `duration` ("3 days") are left out, unless there are no others.
+ */
 export function formatTotal(spans: DateSpan[]): string {
-  const starts = spans.map((span) => toIndex(span.start));
-  const ends = spans.map((span) => (span.end ? toIndex(span.end) : currentIndex()));
-  return formatDuration(inclusiveMonths(Math.min(...starts), Math.max(...ends)));
+  const whole = spans.filter((span) => !span.duration);
+  if (!whole.length) return spans[0]?.duration ?? '';
+  const months = new Set<number>();
+  for (const { start, end } of whole) {
+    const last = end ? toIndex(end) : currentIndex();
+    for (let m = toIndex(start); m <= last; m++) months.add(m);
+  }
+  return formatDuration(months.size);
 }

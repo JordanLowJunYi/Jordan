@@ -340,7 +340,7 @@
   animation: pn-pop 0.2s steps(3) 1;
 }
 /* the hint may wrap instead of sliding under the fade on the left */
-.pn-strip__list .pn-strip__empty { flex: 0 1 auto; min-width: 0; border-color: transparent; color: var(--px-faint); }
+.pn-strip__list .pn-strip__empty { flex: 0 1 auto; min-width: 0; border-color: transparent; color: var(--px-dim); }
 @keyframes pn-pop {
   0% { transform: scale(0.6); }
   60% { transform: scale(1.15); }

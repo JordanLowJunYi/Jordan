@@ -2,32 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="%BASE_URL%logo.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%favicon-96.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0f1c" />
 
     <!-- Primary meta -->
-    <title>Jordan Low Jun Yi | Biomedical Engineering + Computing @ NUS</title>
+    <title>Jordan Low Jun Yi (Jordan Jun Yi Low) | Biomedical AI, NUS</title>
     <meta
       name="description"
-      content="Jordan Low Jun Yi is a Biomedical Engineering student at NUS (second major in Computing, specialising in Tissue Engineering). Projects span liver organoids, shape-memory cardiac implants, graphene biosensors, and brain-computer interfaces."
+      content="Jordan Low Jun Yi (publishing as Jordan Jun Yi Low) is a biomedical engineering student at NUS working on liver-imaging AI, UK Biobank genetics and medical devices."
     />
     <meta name="author" content="Jordan Low Jun Yi" />
     <link rel="canonical" href="https://jordanlowjunyi.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jordan Low Jun Yi" />
     <meta property="og:title" content="Jordan Low Jun Yi | Biomedical Engineering + Computing @ NUS" />
     <meta
       property="og:description"
       content="Machine learning for medical imaging, full-stack software and medtech projects, with publications and awards."
     />
     <meta property="og:url" content="https://jordanlowjunyi.com/" />
-    <meta property="og:image" content="https://jordanlowjunyi.com/images/og-card.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://jordanlowjunyi.com/images/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jordan Low Jun Yi, Biomedical Engineering + Computing at NUS, with photos of his projects" />
+    <meta property="og:image:alt" content="Jordan Low Jun Yi, Biomedical Engineering + Computing at NUS, with a portrait photo" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,25 +38,67 @@
       name="twitter:description"
       content="Machine learning for medical imaging, full-stack software and medtech projects, with publications and awards."
     />
-    <meta name="twitter:image" content="https://jordanlowjunyi.com/images/og-card.png" />
+    <meta name="twitter:image" content="https://jordanlowjunyi.com/images/og-card.jpg" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jordan Low Jun Yi",
-        "url": "https://jordanlowjunyi.com/",
-        "jobTitle": "Biomedical Engineering Student",
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "National University of Singapore"
-        },
-        "sameAs": [
-          "https://github.com/doux124",
-          "https://www.linkedin.com/in/jordan-low-jun-yi/",
-          "https://www.kaggle.com/jordanlowjunyi",
-          "https://scholar.google.com/citations?hl=en&user=O6M8clAAAAAJ"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://jordanlowjunyi.com/#site",
+            "url": "https://jordanlowjunyi.com/",
+            "name": "Jordan Low Jun Yi",
+            "alternateName": [
+              "Jordan Jun Yi Low",
+              "jordanlowjunyi.com"
+            ]
+          },
+          {
+            "@type": "ProfilePage",
+            "url": "https://jordanlowjunyi.com/",
+            "mainEntity": {
+              "@type": "Person",
+              "@id": "https://jordanlowjunyi.com/#jordan",
+              "name": "Jordan Low Jun Yi",
+              "alternateName": "Jordan Jun Yi Low",
+              "givenName": "Jordan Jun Yi",
+              "familyName": "Low",
+              "url": "https://jordanlowjunyi.com/",
+              "image": "https://jordanlowjunyi.com/images/jordan-low-jun-yi.jpg",
+              "description": "Biomedical engineering student and researcher at the National University of Singapore, publishing as Jordan Jun Yi Low",
+              "affiliation": {
+                "@type": "CollegeOrUniversity",
+                "name": "National University of Singapore",
+                "url": "https://www.nus.edu.sg/"
+              },
+              "alumniOf": {
+                "@type": "HighSchool",
+                "name": "NUS High School of Mathematics and Science"
+              },
+              "knowsAbout": [
+                "Biomedical engineering",
+                "Medical imaging AI",
+                "Liver fibrosis",
+                "Metabolic dysfunction-associated steatotic liver disease",
+                "Genome-wide association studies",
+                "Lymphedema",
+                "Medical devices"
+              ],
+              "sameAs": [
+                "https://orcid.org/0000-0003-1093-5777",
+                "https://scholar.google.com/citations?hl=en&user=O6M8clAAAAAJ",
+                "https://www.linkedin.com/in/jordan-low-jun-yi/",
+                "https://digitalheartlab.com/people/jordan_low",
+                "https://github.com/doux124",
+                "https://www.kaggle.com/jordanlowjunyi"
+              ]
+            },
+            "isPartOf": {
+              "@id": "https://jordanlowjunyi.com/#site"
+            }
+          }
         ]
       }
     </script>
@@ -62,7 +106,7 @@
     <!-- Preconnect for Font Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=DotGothic16&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200..1000&display=swap" rel="stylesheet">
 
     <!-- Pre-mount loader: shown before React hydrates, replaced on mount -->
     <style>
@@ -88,12 +132,15 @@
       @media (prefers-reduced-motion: reduce) {
         .app-spinner { animation: none; }
       }
+      /* An unknown address: keep the home page's text hidden while it streams in. */
+      .not-home #root > :not(.app-loading) { display: none; }
     </style>
 
     <!-- 404 handling -->
     <script type="text/javascript">
       (function(l) {
         if (l.search[1] === '/') {
+          document.documentElement.classList.add('not-home');
           var decoded = l.search.slice(1).split('&').map(function(s) {
             return s.replace(/~and~/g, '&')
           }).join('?');
@@ -101,6 +148,10 @@
               l.pathname.slice(0, -1) + decoded + l.hash
           );
         }
+        // The files are also served as /publications.html, /index.html and so on.
+        // The app only knows the addresses without the ending.
+        var clean = l.pathname.replace(/(\/)index\.html$|\.html$/, '$1');
+        if (clean !== l.pathname) window.history.replaceState(null, null, clean + l.search + l.hash);
       }(window.location))
     </script>
   </head>
@@ -108,6 +159,38 @@
     <div id="root">
       <div class="app-loading" aria-hidden="true"><div class="app-spinner"></div></div>
     </div>
+    <script>
+      (function(l, html) {
+        // 404.html sends unknown addresses here as /?/address. The home page's own
+        // text is already in #root (see vite.pages.ts); do not flash it at them.
+        if (html.classList.contains('not-home')) {
+          document.getElementById('root').innerHTML =
+            '<div class="app-loading" aria-hidden="true"><div class="app-spinner"></div></div>';
+          html.classList.remove('not-home');
+          return;
+        }
+        // The text is on screen now, so scroll now rather than when the app has
+        // loaded: back to the same spot after a reload or Back (App.tsx stores it),
+        // or to the #section the link names.
+        var nav = performance.getEntriesByType('navigation')[0];
+        var saved = null;
+        try {
+          if (nav && nav.type !== 'navigate') saved = sessionStorage.getItem('scroll:' + l.pathname);
+        } catch (e) { /* storage blocked */ }
+        var id = l.hash.slice(1);
+        var section = id && document.getElementById(id);
+        if (saved !== null) window.scrollTo(0, Number(saved) || 0);
+        else if (section) section.scrollIntoView();
+        // The browser jumps to the #section itself once the app's script has run,
+        // even if the visitor has scrolled on. Hide the name from it at that moment.
+        if (section) document.addEventListener('DOMContentLoaded', function() {
+          var target = document.getElementById(id);
+          if (!target) return;
+          target.removeAttribute('id');
+          setTimeout(function() { target.id = id; });
+        });
+      }(window.location, document.documentElement))
+    </script>
     <noscript>
       <div style="max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; color: #e5e7eb; text-align: center;">
         This site needs JavaScript enabled to display Jordan Low Jun Yi's portfolio.

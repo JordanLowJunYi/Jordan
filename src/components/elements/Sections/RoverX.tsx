@@ -38,7 +38,7 @@ const RoverX: React.FC = () => {
           {/* Visual/Image */}
           <div className="rounded-2xl overflow-hidden border border-zinc-500/40 shadow-xl max-w-md">
             <img 
-              src="/Jordan/images/Showcase/RoverX.jpeg" 
+              src="/Jordan/images/Showcase/rover_x.jpg" 
               alt="RoverX"
               className="w-full h-auto object-cover"
             />

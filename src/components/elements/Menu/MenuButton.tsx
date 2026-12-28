@@ -6,6 +6,7 @@ import './action.css';
 const MenuButton: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const toggleMenu = (): void => {
     uiSound(isMenuOpen ? 'close' : 'open');
@@ -15,7 +16,8 @@ const MenuButton: React.FC = () => {
   const closeMenu = (): void => setIsMenuOpen(false);
 
   // Escape closes the open menu and puts focus back on this button. An overlay
-  // opened on top (a project card, a letter) gets the Escape instead.
+  // opened on top (a project card, a letter) gets the Escape instead. Clicking
+  // the page or tabbing out of the menu closes it too.
   useEffect(() => {
     if (!isMenuOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -23,12 +25,21 @@ const MenuButton: React.FC = () => {
       setIsMenuOpen(false);
       toggleRef.current?.focus();
     };
+    const onOutside = (e: Event) => {
+      if (!containerRef.current?.contains(e.target as Node)) setIsMenuOpen(false);
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
+    };
   }, [isMenuOpen]);
 
   return (
-    <div className="social-container bg-black dark:bg-white">
+    <div ref={containerRef} className="social-container bg-black dark:bg-white">
       <button
         ref={toggleRef}
         type="button"

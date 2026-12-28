@@ -124,7 +124,7 @@ const Book: React.FC<BookProps> = ({ title, color, glowColor, onClick, delay, th
 
 const Menu: React.FC<MenuProps> = ({ isMenuOpen, onMenuClose }) => {
   const navigate = useNavigate();
-  const menuRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
   // Set once GAMES is pressed. The page swaps a moment later, so a double-click
   // would otherwise push the arcade onto the history twice (Back then stays put).
   const leaving = useRef(false);
@@ -225,12 +225,11 @@ const Menu: React.FC<MenuProps> = ({ isMenuOpen, onMenuClose }) => {
         }
       `}</style>
 
-      <div
+      <nav
         id="main-menu"
         className="menu"
         ref={menuRef}
-        role="dialog"
-        aria-label="Site navigation"
+        aria-label="Site"
         inert={!isMenuOpen}
         style={{ transform: 'translateX(100%)', opacity: 0 }}
       >
@@ -382,7 +381,7 @@ const Menu: React.FC<MenuProps> = ({ isMenuOpen, onMenuClose }) => {
             </p>
           </div>
         </div>
-      </div>
+      </nav>
     </div>
   );
 };

@@ -48,7 +48,7 @@ const Organoids: React.FC = () => {
         {/* Image */}
         <div className="rounded-2xl overflow-hidden border border-zinc-500/40 shadow-xl max-w-md mx-auto">
           <img 
-            src="/Jordan/images/Showcase/Organoid.png" 
+            src="/Jordan/images/Showcase/organoid_stain.jpg" 
             alt="Organoid"
             className="w-full h-auto object-cover"
           />

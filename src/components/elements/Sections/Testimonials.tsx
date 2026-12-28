@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react';
 import Slider from 'react-slick';
 import { ChevronLeft, ChevronRight, FileText, Quote } from 'lucide-react';
+import { LetterLink } from './LetterLink';
 import TestimonialPanel from './Highlights/TestimonialPanel';
-import type { Testimonial } from './Highlights/TestimonialPanel';
 import { CarouselToggle } from './CarouselToggle';
 import { useReveal } from '../../../lib/useReveal';
 import { prefersReducedMotion } from '../../../lib/motion';
 import { useMediaQuery } from '../../../lib/useMediaQuery';
-import { useSlickFocusGuard } from '../../../lib/useSlickFocusGuard';
-import type { Section, TestimonialQuote } from '../../../content/siteContent';
+import { useSlickFocusGuard, useSlickKeyboardPause } from '../../../lib/useSlickFocusGuard';
+import type { Letter, Section, TestimonialQuote } from '../../../content/siteContent';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
@@ -24,7 +24,7 @@ function QuoteSlide({
   style,
 }: {
   item: TestimonialQuote;
-  onOpenLetter: () => void;
+  onOpenLetter: (letter: Letter) => void;
   style?: React.CSSProperties;
 }) {
   return (
@@ -39,15 +39,14 @@ function QuoteSlide({
           <p className="text-sm text-emerald-200/80">
             {item.role}, {item.org}
           </p>
-          <button
-            type="button"
-            onClick={onOpenLetter}
-            aria-haspopup="dialog"
+          <LetterLink
+            letter={item.letter}
+            onOpen={onOpenLetter}
             className="mt-3 inline-flex items-center gap-1.5 text-sm text-emerald-300 hover:text-emerald-200 underline underline-offset-4 decoration-emerald-400/40 hover:decoration-emerald-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 rounded"
           >
             <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
             Read the full letter
-          </button>
+          </LetterLink>
         </figcaption>
       </figure>
     </div>
@@ -87,11 +86,12 @@ const Testimonials: React.FC<{ section: TestimonialsSection }> = ({ section }) =
   const count = section.quotes.length;
   const autoplayEnabled = !prefersReducedMotion() && count > 1;
   const [playing, setPlaying] = useState(autoplayEnabled);
-  const [openLetter, setOpenLetter] = useState<Testimonial | null>(null);
+  useSlickKeyboardPause(carouselRef, sliderRef, playing);
+  const [openLetter, setOpenLetter] = useState<Letter | null>(null);
   // Two letters side by side on wide screens, one at a time below 1024px.
   const isWide = useMediaQuery('(min-width: 1025px)');
 
-  const open = (letter: Testimonial) => {
+  const open = (letter: Letter) => {
     sliderRef.current?.slickPause();
     setOpenLetter(letter);
   };
@@ -142,12 +142,12 @@ const Testimonials: React.FC<{ section: TestimonialsSection }> = ({ section }) =
 
       <div className="relative z-10 py-24 px-6">
         <div className="text-center mb-12">
-          <h1
+          <h2
             data-reveal
-            className="pb-3 text-5xl font-bold break-words bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent"
+            className="pb-3 text-4xl sm:text-5xl font-bold break-words bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent"
           >
             {section.title}
-          </h1>
+          </h2>
           {section.subtitle && (
             <p data-reveal className="mt-2 text-gray-400 text-lg">
               {section.subtitle}
@@ -161,7 +161,7 @@ const Testimonials: React.FC<{ section: TestimonialsSection }> = ({ section }) =
           role="region"
           aria-roledescription="carousel"
           aria-label="Testimonials"
-          className="testimonial-carousel relative w-full max-w-5xl mx-auto px-8 sm:px-12 pb-16"
+          className="testimonial-carousel relative w-full max-w-5xl mx-auto px-[32px] sm:px-[48px] pb-16"
         >
           <style>{`
             .testimonial-carousel .slick-track { display: flex; }
@@ -176,7 +176,7 @@ const Testimonials: React.FC<{ section: TestimonialsSection }> = ({ section }) =
           `}</style>
           <Slider ref={sliderRef} {...settings}>
             {section.quotes.map((item, i) => (
-              <QuoteSlide key={i} item={item} onOpenLetter={() => open(item.letter)} />
+              <QuoteSlide key={i} item={item} onOpenLetter={open} />
             ))}
           </Slider>
           {autoplayEnabled && (

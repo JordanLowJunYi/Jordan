@@ -59,7 +59,7 @@ Jan 2017 – Dec 2022 · Grade: 4.9/5.0
 - Chemistry, Biology, Physics — all Honours (Distinction) [Triple Distinction with Honours]
 - Awards: Tan Kah Kee Young Inventors Award 2022 (Silver); Global Youth Science and Technology
   Bowl 2022 (Grand Prize, Gold); International Elementz Fair 2022 (Gold); Singapore Science and
-  Engineering Fair 2022 (1 Gold, 1 Silver); A*STAR Young Researcher Award 2022; National Robotics
+  Engineering Fair 2022 (Gold); A*STAR Young Researcher Award 2022; National Robotics
   Competition 2021 (2nd Runner Up); International Chemistry Tournament 2021 (Champion); Singapore
   Chemistry Olympiad 2021 (Gold); A*STAR Science Awards 2021; UK Intermediate Biology Olympiad 2020
   (Gold); Singapore Junior Biology Olympiad 2019 (Gold); Singapore Junior Chemistry Olympiad 2019
@@ -105,10 +105,10 @@ Jul 2021 – Present
 ### Agency for Science, Technology and Research (A*STAR)
 Full-time · 12 weeks · On-site
 
-- **Innovation and Enterprise Intern**, May 2026 – Aug 2026 · 12 weeks (Kinesis, Innovis)
+- **Innovation and Enterprise Intern**, May 2026 – Jul 2026 · 12 weeks (Kinesis, Innovis)
   - Testimonial by David Sher, Deputy Director, Venture Creation & Market Access:
     `public/testimonials/ASTAR_Testimonial_Jordan_Low.pdf`
-- **Institute of Molecular and Cell Biology Intern**, May 2026 – Aug 2026 · 12 weeks (Proteos)
+- **Institute of Molecular and Cell Biology Intern**, May 2026 – Jul 2026 · 12 weeks (Proteos)
 
 ### KosmodeHealth Singapore
 Part-time · 1 yr 5 mos · Curie · Hybrid
@@ -157,7 +157,7 @@ Part-time · 1 yr 5 mos · Curie · Hybrid
   (Centre for Brain Computing Research · On-site)
   - Developed and implemented a novel brain-computer interface (BCI) training paradigm
   - EEG collection and processing using FFT and Common Spatial Pattern (CSP)
-  - SVM motor-imagery classifier reaching >97% accuracy
+  - SVM motor-imagery classifier using FFT and CSP features
   - Demonstrated the effectiveness of biased feedback through statistical significance testing
   - Real-time EEG↔stimulus synchronisation in Python (PsychoPy)
   - Skills: Python, Statistical Analysis, +3 skills
@@ -182,7 +182,7 @@ Part-time · 1 yr 5 mos · Curie · Hybrid
 
 ## Projects
 
-- **KneedIt: Smart Knee Sleeve and Companion App** (2025 – present, NUS) — Concept-stage
+- **KneedIt: Smart Knee Sleeve and Companion App** (May 2026 – present, NUS) — Concept-stage
   sleeve designed to track range of motion, EMG and heart rate (PPG) with LED feedback; Next.js
   companion app with guided exercise sessions; caregiver dashboard. An early phone-locking feature
   was cut after older users rejected it. Live app prototype: kneed-it2.vercel.app
@@ -203,7 +203,7 @@ Part-time · 1 yr 5 mos · Curie · Hybrid
 - **Virtual Arm with Multimodal Biased Feedback for Improving EEG Motor Imagery Calibration Training**
   (Dec 2020 – Sep 2021, NTU) — BCI training using motor movement vs traditional imagery; higher
   training accuracy. Published under the International Researchers Club Conference. Awards:
-  International Elementz Fair (Gold), SSEF (Silver).
+  International Elementz Fair (Gold), SSEF (Silver, project award).
 - **International Chemistry Tournament** (Jan 2020 – Aug 2021, NUS High) — Changing food color using
   only gases via tautomerization; spectator-ion effects on copper crystal growth. Champion.
 - **Plasma-Based Defect Engineering of Graphene for Optimised β-D-Glucose Sensing to Monitor
@@ -254,22 +254,22 @@ One line each, matching the site's Awards & Honours card.
   Design and Engineering, Aug 2026
 - **Innovation & Research Award 2026 (High Achievement)** — NUS, Jun 2026
 - **IDEATE 2025 — Champion (FreeStryde)** — NUS, Oct 2025 (out of 80+ teams; S$10,000 NUS VIP Grant)
-- **WorldQuant BRAIN Alphathon 2024 — 6th Place** — WorldQuant, Sep 2024
+- **WorldQuant BRAIN Alphathon 2024 — 6th Place** — WorldQuant, Nov 2024
 - **Triple Distinction with Honours (Chemistry, Biology, Physics)** — NUS High School, 2022 (the only
   student in the cohort)
-- **Tan Kah Kee Young Inventors' Award (TKKYIA) — Silver** — Tan Kah Kee Foundation, Jul 2022
+- **A*STAR Young Researcher Award** — A*STAR Singapore, Nov 2022
+- **Tan Kah Kee Young Inventors' Award (TKKYIA) — Silver** — Tan Kah Kee Foundation, Sep 2022
 - **Global Youth Science and Technology Bowl (GYSTB) — Grand Prize (Gold)** — The Hong Kong
-  Federation of Youth Groups, May 2022
+  Federation of Youth Groups, Jun 2022
 - **Japan Super Science Fair — Invitation (shape-memory annuloplasty)** — 2022
 - **International Elementz Fair (IEF) — Gold** — Apr 2022
 - **Singapore Science and Engineering Fair (SSEF) — Gold** — SSEF, Mar 2022
-- **Singapore Science and Engineering Fair (SSEF) — Silver** — SSEF, Mar 2022
-- **A*STAR Young Researcher Award** — A*STAR Singapore, Jan 2022
+- **Singapore Science and Engineering Fair (SSEF) — Silver, project award (virtual arm)** — SSEF, Mar 2022
+- **A*STAR Science Award (Junior College)** — A*STAR Singapore, Nov 2021
 - **National Robotics Competition — 2nd Runner Up** — Science Centre Singapore, Sep 2021
 - **International Chemistry Tournament (IChTo) — Champion** — IChTo, Aug 2021
 - **Singapore Chemistry Olympiad (SChO) — Gold** — Singapore National Institute of Chemistry, Jul 2021
 - **NUS Chemical Engineering Challenge — 2nd Runner-Up** — NUS, 2021
-- **A*STAR Science Award (Junior College)** — A*STAR Singapore, Jan 2021
 - **UK Intermediate Biology Olympiad — Gold** — UK Biology Competitions, Mar 2020
 - **International Science Youth Forum — Invitation (graphene biosensing)** — 2020
 - **Singapore Junior Biology Olympiad (SJBO) — Gold** — May 2019

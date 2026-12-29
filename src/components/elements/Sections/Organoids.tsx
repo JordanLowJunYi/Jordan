@@ -40,7 +40,7 @@ const Organoids: React.FC = () => {
           <ul className="space-y-4 text-pink-200 text-base leading-relaxed">
             <li>🧠 Grew liver organoids.</li>
             <li>🧪 Discovered novel MASH-eliminating properties in classes of drugs used for atherosclerosis.</li>
-            <li>🔬 Restored actin cytoskeleton and mitochondria count in diseased cells.</li>
+            <li>🔬 Sirolimus reduced steatosis, lipid droplets and foam-cell-like cells.</li>
             <li>❤️ Reduced the volume of fat in diseased cells.</li>
           </ul>
         </div>

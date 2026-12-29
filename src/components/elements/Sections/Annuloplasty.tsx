@@ -31,10 +31,10 @@ const AnnuloplastySummary = () => {
             <h2 className="text-2xl font-semibold text-red-200 mb-6 flex items-center justify-center">Key Achievements</h2>
             <ul className="space-y-4 text-red-100 text-base leading-relaxed">
               <li>🔬 <strong>Shape-memory rings</strong> made from Nitinol & MMA-PEGDMA.</li>
-              <li>🩺 <strong>94.3% reduction</strong> in incision size for cardiac surgeries.</li>
+              <li>🩺 <strong>Up to 94.3% reduction</strong> in ring cross-section when compressed.</li>
               <li>🔥 <strong>Thermoresponsive design</strong>: expands at body temperature.</li>
               <li>🧒 <strong>Biodegradable options</strong> tailored for pediatric hearts.</li>
-              <li>📉 <strong>48% reduction</strong> in mitral valve regurgitation.</li>
+              <li>📉 <strong>15 to 20% reduction</strong> in mitral valve regurgitation in swine-heart tests.</li>
             </ul>
           </div>
 
